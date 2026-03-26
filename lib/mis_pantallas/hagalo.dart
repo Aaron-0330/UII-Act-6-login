@@ -6,39 +6,23 @@ class HagaloPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
       appBar: AppBar(
-        title: const Text(
-          "hagalo",
-          style: TextStyle(fontWeight: FontWeight.w800, color: Colors.white),
-        ),
+        title: const Text("hagalo", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         centerTitle: true,
-        backgroundColor: Colors.blue.shade800,
-        elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.white),
+        backgroundColor: Colors.blueAccent,
+        automaticallyImplyLeading: false, // Quita la flecha de atrás para que parezca inicio real
       ),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Container(
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: Colors.blue.shade50,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(Icons.celebration, size: 80, color: Colors.blue.shade700),
-            ),
-            const SizedBox(height: 24),
-            const Text(
-              "¡Bienvenido a Hagalo!",
-              style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold, color: Colors.blueGrey),
-            ),
-            const SizedBox(height: 10),
-            const Text(
-              "Tu sesión ha iniciado con éxito.",
-              style: TextStyle(fontSize: 16, color: Colors.grey),
-            ),
+            const Icon(Icons.check_circle_outline, size: 100, color: Colors.blueAccent),
+            const SizedBox(height: 20),
+            const Text("¡Ingreso Exitoso!", style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+            TextButton(
+              onPressed: () => Navigator.pushReplacementNamed(context, '/'),
+              child: const Text("Cerrar Sesión"),
+            )
           ],
         ),
       ),
